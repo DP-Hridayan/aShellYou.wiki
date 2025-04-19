@@ -8,7 +8,14 @@ Welcome to the aShellYou wiki!
 
 [**OTG ADB Setup Guide**](./OTG-ADB-Setup-Guide)
 
-[**Shizuku Setup Guide**](./Shizuku-Setup-Guide)
+[**Shizuku Setup Guide**](./Shizuku-Setup)
+
+[**Wireless Debugging Setup Guide**](./Wireless-Debugging-Setup)
+
+[**OTG ADB Setup Guide**](./OTG-ADB-Setup)
+
+
+
 
 
 
