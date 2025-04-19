@@ -12,7 +12,7 @@ Welcome to the aShellYou wiki!
 
 [**Wireless Debugging Setup Guide**](./Wireless-Debugging-Setup)
 
-[**OTG ADB Setup Guide**](./OTG-ADB-Setup)
+[**USB Debugging Guide**](./USB-Debugging-Setup)
 
 
 
