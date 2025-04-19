@@ -1,4 +1,3 @@
-# Wireless Debugging Guide
 
 >[!IMPORTANT]
 >
@@ -9,25 +8,24 @@
 
 ## Connect to Another Device
 
-### Steps:
-
 - **Step 1:** Connect both devices to the same Wi-Fi network.
 
 </br>
 
-- **Step 2:** Turn on Developer Options on the target device.
+- **Step 2:** Turn on **Developer Options** on the target device.
 
 </br>
 
-- **Step 3:** Go to the Wireless Debugging section on the target device.
-   <p align="center">
+- **Step 3:** Go to the **Wireless Debugging** section on the target device.
+
+<p align="start">
   <img src="https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/1.png" alt="1" width="150"/>
 </p>
 </br>
 
 - **Step 4:** Tap on **"Pair with Pairing Code"**.
 
-<p align="center">
+<p align="start">
   <img src="https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/2.png" alt="2" width="150"/>
 </p>
 
@@ -54,8 +52,6 @@
 </br>
 
 ## Connect Self Device
-
-### Steps:
 
 - **Step 1:** Connect your device to a Wi-Fi network.
 - **Step 2:** When you click **"Connect this device"**, you will see a notification requesting the pairing code.
