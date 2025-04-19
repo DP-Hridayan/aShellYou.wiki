@@ -4,6 +4,9 @@
 >- Your device must be running Android 11 or above
 >- A Wi-Fi connection is required - *internet is not necessary*
 
+>[!CAUTION] 
+> **Basic knowledge of ADB commands** is required
+
 </br>
 
 ## Connect to Another Device
