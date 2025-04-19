@@ -2,6 +2,9 @@
 >
 >Easily run ADB commands on other Android devices using the OTG (On-The-Go) feature
 
+>[!CAUTION] 
+> **Basic knowledge of ADB commands** is required
+
 </br>
 
 ## Prerequisites
@@ -13,9 +16,6 @@ Before you begin, ensure you have the following:
 - **OTG Cable or Adapter**: To physically connect both devices  
 - **USB Debugging**: Enabled on the target device
 [How to enable](./USB-Debugging-Setup) 
-
->[!CAUTION] 
-> **Basic knowledge of ADB commands** is helpful but not necessary
 
 </br>
 
