@@ -12,7 +12,7 @@ Before you begin, ensure you have the following:
 - **Target Device**: The Android device that will receive and execute the commands  
 - **OTG Cable or Adapter**: To physically connect both devices  
 - **USB Debugging**: Enabled on the target device
-[How to enable](./otg-adb-setup-guide) 
+[How to enable](./OTG-ADB-Setup-Guide) 
 
 >[!CAUTION] 
 > **Basic knowledge of ADB commands** is helpful but not necessary
