@@ -6,6 +6,9 @@ Welcome to the aShellYou wiki!
 
 </br>
 
-[**OTG ADB Setup Guide](./OTG-ADB-Setup-Guide)
+[**OTG ADB Setup Guide**](./OTG-ADB-Setup-Guide)
+
+[**Shizuku Setup Guide**](./Shizuku-Setup-Guide)
+
 
 
