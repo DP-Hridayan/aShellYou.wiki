@@ -16,17 +16,15 @@
 
 </br>
 
-3. Go to the **Wireless Debugging** section on the target device.
-[View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/1.png)
+3. Go to the **Wireless Debugging** section on the target device. [View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/1.png)
 
-4. Tap on **"Pair with Pairing Code"**.
-[View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/2.png)
+4. Tap on **"Pair with Pairing Code"**. [View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/2.png)
 
 5. Enter the IP, Port, and Pairing Code in the bottom sheet input fields on the host device.
-[View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/3.png)
+ [View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/3.png)
 
 6. After successful pairing, enter the port as shown in the screenshots. Tap **"Connect"**.
-[View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/4.png)
+ [View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/4.png)
 
 7. After successful connection, run ADB commands from the host device! 🚀
 
