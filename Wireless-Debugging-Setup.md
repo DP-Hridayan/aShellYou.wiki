@@ -8,59 +8,40 @@
 
 ## Connect to Another Device
 
-- **Step 1:** Connect both devices to the same Wi-Fi network.
+1. Connect both devices to the same Wi-Fi network.
 
 </br>
 
-- **Step 2:** Turn on **Developer Options** on the target device.
+2. Turn on **Developer Options** on the target device.
 
 </br>
 
-- **Step 3:** Go to the **Wireless Debugging** section on the target device.
+3. Go to the **Wireless Debugging** section on the target device.
+[View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/1.png)
 
-<p align="start">
-  <img src="https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/1.png" alt="1" width="150"/>
-</p>
-</br>
+4. Tap on **"Pair with Pairing Code"**.
+[View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/2.png)
 
-- **Step 4:** Tap on **"Pair with Pairing Code"**.
+5. Enter the IP, Port, and Pairing Code in the bottom sheet input fields on the host device.
+[View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/3.png)
 
-<p align="start">
-  <img src="https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/2.png" alt="2" width="150"/>
-</p>
+6. After successful pairing, enter the port as shown in the screenshots. Tap **"Connect"**.
+[View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/4.png)
 
-</br>
-
-- **Step 5:** Enter the IP, Port, and Pairing Code in the bottom sheet input fields on the host device.
-
-<p align="center">
-  <img src="https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/3.png" alt="3" width="400"/>
-</p>
-
-</br>
-
-- **Step 6:** After successful pairing, enter the port as shown in the screenshots. Tap **"Connect"**.
-
-<p align="center">
-  <img src="https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/4.png" alt="4" width="400"/>
-</p>
-
-</br>
-
-- **Step 7:** After successful connection, run ADB commands from the host device! 🚀
+7. After successful connection, run ADB commands from the host device! 🚀
 
 </br>
 
 ## Connect Self Device
 
-- **Step 1:** Connect your device to a Wi-Fi network.
-- **Step 2:** When you click **"Connect this device"**, you will see a notification requesting the pairing code.
-- **Step 3:** Enable Developer Options on your device.
-- **Step 4:** Navigate to **Developer options** > **Wireless Debugging**.
-- **Step 5:** Tap **"Pair with Pairing Code"**.
-- **Step 6:** Enter the Pairing Code from the notification sent by **aShellYou**.
-- **Step 7:** Submit the notification, and you will see a **Success** message.
-- **Step 8:** Go to **aShell You**, tap the **Wireless Debugging** card, select the connected device, and run your commands.
+1. Connect your device to a Wi-Fi network.
+2. When you click **"Connect this device"**, you will see a notification requesting the pairing code.
+3. Enable Developer Options on your device.
+4. Navigate to **Developer options** > **Wireless Debugging**.
+5. Tap **"Pair with Pairing Code"**.
+6. Enter the Pairing Code from the notification sent by **aShellYou**.
+7. Submit the notification, and you will see a **Success** message.
+8. Go to **aShell You**, tap the **Wireless Debugging** card, select the connected device, and run your commands.
 
 </br>
 
