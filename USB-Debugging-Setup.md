@@ -47,12 +47,3 @@
 ## You're All Set
 
 Your device is now ready to communicate over ADB. You can connect it to another device or PC and start issuing ADB commands using tools like `aShellYou`.
-
-</br>
-
-## Need Help?
-
-If you run into any issues or want to ask questions, feel free to:
-
-- Join our [Telegram Community](https://t.me/aShellYou)
-- Open an [Issue on GitHub](https://github.com/DP-Hridayan/aShellYou/issues)
