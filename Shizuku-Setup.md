@@ -16,7 +16,7 @@
 ### Method 1: Using Root Access
 
 1. **Ensure your device is rooted:**
-   - Use tools like **Magisk** to root your device if it's not rooted yet.
+   - Use tools like [**Magisk**](https://github.com/topjohnwu/Magisk) to root your device if it's not rooted yet.
 
 2. **Grant Root Permissions:**
    - Open the Shizuku app.
