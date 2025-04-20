@@ -5,7 +5,7 @@
 > [!TIP]
 > If you're having trouble setting up **aShellYou**, follow the relevant guide below for a step-by-step walkthrough.
 
-</br>
+<br/>
 
 ## Setup Guides
 
@@ -22,6 +22,8 @@
 
 - [**USB Debugging Guide**](./USB-Debugging-Setup)  
   Guide to turn on the USB Debugging setting on your device.
+
+<br/>
 
 ## Additional Resources
 
