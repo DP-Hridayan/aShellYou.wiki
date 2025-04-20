@@ -6,7 +6,7 @@
 
 ## Installation
 
-1. Download the Shizuku app from the [Google Play Store](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api).
+1. Download the Shizuku app from the Google [Play Store](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api).
 2. Install it on your device like any regular app.
 
 </br>
