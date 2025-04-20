@@ -12,17 +12,13 @@
 >
 > **Basic knowledge of ADB commands** is required
 
-</br>
+<br/>
 
 ## Connect to Another Device
 
 1. Connect both devices to the same Wi-Fi network.
 
-</br>
-
 2. Turn on **Developer Options** on the target device.
-
-</br>
 
 3. Go to the **Wireless Debugging** section on the target device. [View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/1.png)
 
@@ -36,7 +32,7 @@
 
 7. After successful connection, run ADB commands from the host device!
 
-</br>
+<br/>
 
 ## Connect Self Device
 
@@ -49,10 +45,12 @@
 7. Submit the notification, and you will see a **Success** message.
 8. Go to **aShell You**, tap the **Wireless Debugging** card, select the connected device, and run your commands.
 
-</br>
+<br/>
 
 ## Troubleshooting
 
 If you face any issues while setting up wireless debugging, please check the following:
 - Ensure both devices are connected to the same Wi-Fi network.
 - Restart the devices if necessary and reattempt the pairing.
+
+<br/>
