@@ -2,14 +2,14 @@
 >
 >Shizuku is a powerful service that allows apps to use system-level ADB permissions without root
 
-</br>
+<br/>
 
 ## Installation
 
 1. Download the Shizuku app from the Google [Play Store](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api) or [Github](https://github.com/RikkaApps/Shizuku).
 2. Install it on your device like any regular app.
 
-</br>
+<br/>
 
 ## Setup Methods
 
@@ -25,7 +25,7 @@
 3. **Start Shizuku:**
    - Tap on **Start** in the Shizuku app to initiate it.
 
-</br>
+<br/>
 
 ### Method 2: Using Wireless Debugging (Android 11+)
 
@@ -46,7 +46,7 @@
    - Open the Shizuku app on your device.
    - Tap on **Start**.
 
-</br>
+<br/>
 
 ### Method 3: Using ADB (Android Debug Bridge)
 
@@ -73,6 +73,8 @@
 5. **Start Shizuku:**
    - Open the Shizuku app on your device.
    - Tap on **Start**.
+
+<br/>
 
 >[!TIP]
 >
