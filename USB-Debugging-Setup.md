@@ -1,4 +1,4 @@
->[!CAUTION]
+>[!WARNING]
 >
 >USB Debugging is a sensitive setting, turn it off when you don't need it
 
