@@ -1,21 +1,31 @@
-Welcome to the aShellYou wiki!
+# Welcome to the aShellYou Wiki
 
->[!tip]
->
->Follow these instructions/guides if you have difficulties in setup aShell You
+> [!TIP]
+> If you're having trouble setting up **aShellYou**, follow the relevant guide below for a step-by-step walkthrough.
 
 </br>
 
-[**OTG ADB Setup Guide**](./OTG-ADB-Setup-Guide)
+## Setup Guides
 
-[**Shizuku Setup Guide**](./Shizuku-Setup)
+> Navigate to the appropriate section based on how you plan to connect your device:
 
-[**Wireless Debugging Setup Guide**](./Wireless-Debugging-Setup)
+- [**OTG ADB Setup Guide**](./OTG-ADB-Setup-Guide)  
+  Use this if you're connecting via USB OTG and a secondary device.
 
-[**USB Debugging Guide**](./USB-Debugging-Setup)
+- [**Shizuku Setup Guide**](./Shizuku-Setup)  
+  For users running commands via Shizuku (rootless ADB interface).
+
+- [**Wireless Debugging Setup Guide**](./Wireless-Debugging-Setup)  
+  Ideal for pairing and connecting over the same Wi-Fi network without cables.
+
+- [**USB Debugging Guide**](./USB-Debugging-Setup)  
+  Guide to turn on the USB Debugging setting on your device.
+
+## About aShellYou
+
+aShellYou is a feature-rich ADB command client designed to control Android devices using multiple connection methods — including **OTG**, **WiFi**, **Shizuku**, and **USB**. Whether you're a developer or a power user, this tool simplifies complex setups with clean UI and powerful options.
 
 
+## Additional Resources
 
-
-
-
+- [FAQs](./FAQs)
