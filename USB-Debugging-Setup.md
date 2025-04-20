@@ -2,7 +2,7 @@
 >
 >USB Debugging is a sensitive setting, turn it off when you don't need it
 
-</br>
+<br/>
 
 ## Steps to Enable USB Debugging
 
@@ -34,7 +34,7 @@
 7. **Confirm the Action**
    - A prompt will appear. Tap **OK** to confirm and enable USB Debugging.
 
-</br>
+<br/>
 
 ## You're All Set
 
