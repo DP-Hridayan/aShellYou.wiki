@@ -5,7 +5,7 @@
 >[!CAUTION] 
 > Basic knowledge of **ADB commands** is required
 
-</br>
+<br/>
 
 ## Prerequisites
 
@@ -17,7 +17,7 @@ Before you begin, ensure you have the following:
 - **USB Debugging**: Enabled on the target device
 [How to enable](./USB-Debugging-Setup) 
 
-</br>
+<br/>
 
 ## Step-by-Step Guide
 
