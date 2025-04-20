@@ -4,7 +4,12 @@
 >- Your device must be running Android 11 or above
 >- A Wi-Fi connection is required - *internet is not necessary*
 
->[!CAUTION] 
+>[!WARNING]
+>
+> It is advisable to **turn off Wireless Debugging** when not in use
+
+>[!CAUTION]
+>
 > **Basic knowledge of ADB commands** is required
 
 </br>
