@@ -51,6 +51,7 @@
 
 If you face any issues while setting up wireless debugging, please check the following:
 - Ensure both devices are connected to the same Wi-Fi network.
+- If the Wi-Fi network has no internet connection, then turn off mobile data as well for better Wi-Fi connection.
 - Restart the devices if necessary and reattempt the pairing.
 
 <br/>
