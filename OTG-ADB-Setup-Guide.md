@@ -1,9 +1,9 @@
 >[!NOTE]
 >
->Easily run ADB commands on other Android devices using the OTG (On-The-Go) feature
+>Easily run **ADB commands** on other Android devices using the **OTG** (On-The-Go) feature
 
 >[!CAUTION] 
-> **Basic knowledge of ADB commands** is required
+> Basic knowledge of **ADB commands** is required
 
 </br>
 
