@@ -4,13 +4,6 @@
 
 </br>
 
-## Prerequisites
-
-- An Android device
-- A USB cable
-
-</br>
-
 ## Steps to Enable USB Debugging
 
 1. **Open your device settings**
