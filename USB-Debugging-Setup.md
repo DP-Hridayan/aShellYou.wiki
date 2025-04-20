@@ -22,8 +22,7 @@
 3. **Locate the Build Number**
    - Look for the **Build Number** entry.
  
->[!TIP]
-> On some devices, this might be under  *`Settings > About Phone > Software Information`*
+     > On some devices, this might be under  *`Settings > About Phone > Software Information`*
 
 4. **Enable Developer Mode**
    - Tap the **Build Number** entry **seven times**.
