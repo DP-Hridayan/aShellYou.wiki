@@ -2,10 +2,9 @@
 
 Welcome to the aShellYou FAQ! If you're facing issues or just want to understand how things work, this is the right place.
 
+<br/>
 
 ## General
-
-</br>
 
 <details>
 <summary><strong> What is aShellYou?</strong>
@@ -35,6 +34,8 @@ Shizuku access is not mandatory to run ADB commands if you have a root access or
 aShell You is safe to use provided that you know what you are doing. That being said, some commands might be harmful for your device and might cause data loss. So run the command only if you know its consequences.
 </details>
 
+<br/>
+
 ## Privacy
 
 <details>
@@ -51,6 +52,8 @@ However, when reporting a crash report, users can choose to send additional devi
 <br/>
 <p>Yes, Shizuku is a widely trusted tool that grants system-level permissions without root. Follow our <a href="./Shizuku-Setup">Shizuku Setup Guide</a> for easy setup.</p>
 </details>
+
+<br/>
 
 ##  Connection & Setup
 
