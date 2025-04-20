@@ -23,7 +23,7 @@ Before you begin, ensure you have the following:
 
 1. **Connect both devices** using an OTG cable or adapter  
 2. **Enable USB Debugging** on the **target** device  
-   > [View the USB Debugging Setup Guide](usbdeb.md)
+   > [View guide](./USB-Debugging-Setup)
 3. **Open `aShellYou`** on the **host** device  
 4. Go to the **OTG** section in the app’s navigation  
 5. When prompted on the target device, **allow USB debugging access**  
