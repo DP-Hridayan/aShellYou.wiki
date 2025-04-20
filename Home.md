@@ -1,5 +1,7 @@
 # Welcome to the aShellYou Wiki
 
+>aShellYou is a feature-rich ADB command client designed to control Android devices using multiple connection methods — including **OTG**, **WiFi**, **Shizuku**, and **USB**. Whether you're a developer or a power user, this tool simplifies complex setups with clean UI and powerful options.
+
 > [!TIP]
 > If you're having trouble setting up **aShellYou**, follow the relevant guide below for a step-by-step walkthrough.
 
@@ -20,11 +22,6 @@
 
 - [**USB Debugging Guide**](./USB-Debugging-Setup)  
   Guide to turn on the USB Debugging setting on your device.
-
-## About aShellYou
-
-aShellYou is a feature-rich ADB command client designed to control Android devices using multiple connection methods — including **OTG**, **WiFi**, **Shizuku**, and **USB**. Whether you're a developer or a power user, this tool simplifies complex setups with clean UI and powerful options.
-
 
 ## Additional Resources
 
