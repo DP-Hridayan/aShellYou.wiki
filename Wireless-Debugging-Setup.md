@@ -29,7 +29,7 @@
 6. After successful pairing, enter the port as shown in the screenshots. Tap **"Connect"**.
  [View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/4.png)
 
-7. After successful connection, run ADB commands from the host device! 🚀
+7. After successful connection, run ADB commands from the host device!
 
 </br>
 
