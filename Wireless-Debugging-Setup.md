@@ -15,6 +15,7 @@
 <br/>
 
 ## Wireless Debugging Location
+
 1. Go to developer options and look for [Wireless debugging](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/wireless_debugging_location.jpeg).
 2. Tab on the Wireless debugging option to open the [pairing menu](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/wireless_debugging_pairing_menu.jpeg).
 
@@ -22,6 +23,7 @@
 </br>
 
 ## Choose the target device type
+
 1. Click on `Pair` button in *aShell You* homescreen to [popup target device type selector dialog](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairing_device_choice.jpeg).
 2. After selecting the device type, proceed as follows:
 
@@ -29,22 +31,32 @@
 </br>
 
 ## Own device as target
+
 1. Grant `Notification` access to *aShell You*.
 > Notification access is mandatory to enter the pairing code to connect the device.
 2. Click on the `Developer Options` button shown in the [Instructions section](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOwnDevice/pair_own_device_app_ui.jpeg).
 3. Click on [Wireless Debugging](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/wireless_debugging_location.jpeg).
 4. Click on [Pair device using pairing code](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pair_device_with_pairing_code.png)
 5. Enter the [6-digit pairing code](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/six_digit_pairing_code_dialog.jpeg) in the [notification](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOwnDevice/pair_own_device_notification.jpeg) sent by *ashell You*.
+6. After successfull connection, you will see your [device with connected status](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOwnDevice/pair_own_device_connected_device.jpeg). Click on the `Go to terminal` button to navigate to the shell terminal screen.
+
+<br>
+</br>
 
 ## Connect to Another Device
 
 1. Connect both devices to the same Wi-Fi network.
 
-2. Turn on **Developer Options** on the target device.
+#### On the host device (device with aShell You):
+1. Choose one `pairing mode`, either [Pair using qr](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOtherDevice/pair_using_qr_app_ui.jpeg) or [Pair using pairing code](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOtherDevice/pair_using_pairing_code_app_ui.jpeg).
+2. Wait for `target device` to initiate `pairing` process.
+> In `QR` mode, when target device scans the `qr code`, the device will be successfully connected without any other input from user.
+> In `Pair using pairing code` mode, when the target device opens the [pairing code dialog](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/six_digit_pairing_code_dialog.jpeg), the target device will be shown in app ui and you have to enter the pairing code in the [input field as such](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOtherDevice/pair_using_pairing_code_app_ui.jpeg).
 
-3. Go to the **Wireless Debugging** section on the target device. [View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/1.png)
-
-4. Tap on **"Pair with Pairing Code"**. [View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/2.png)
+#### On the target device:
+1. Turn on `Developer Options`.
+2. Click on the [Wireless debugging](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/wireless_debugging_location.jpeg) section.
+3. Tap on **"Pair with Pairing Code"**. [View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/2.png)
 
 5. Enter the IP, Port, and Pairing Code in the bottom sheet input fields on the host device.
  [View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/3.png)
