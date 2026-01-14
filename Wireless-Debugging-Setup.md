@@ -43,7 +43,7 @@
 <br>
 </br>
 
-## Connect to Another Device
+## Another device as target
 
 1. Connect both devices to the same Wi-Fi network.
 
@@ -56,30 +56,9 @@
 #### On the target device:
 1. Turn on `Developer Options`.
 2. Click on the [Wireless debugging](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/wireless_debugging_location.jpeg) section.
-3. Tap on **"Pair with Pairing Code"**. [View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/2.png)
-
-5. Enter the IP, Port, and Pairing Code in the bottom sheet input fields on the host device.
- [View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/3.png)
-
-6. After successful pairing, enter the port as shown in the screenshots. Tap **"Connect"**.
- [View screenshot](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebOtherDevice/4.png)
-
-7. After successful connection, run ADB commands from the host device!
-
-<br/>
-
-## Connect Self Device
-
-1. Connect your device to a Wi-Fi network.
-2. When you click **"Connect this device"**, you will see a notification requesting the pairing code.
-3. Enable Developer Options on your device.
-4. Navigate to **Developer options** > **Wireless Debugging**.
-5. Tap **"Pair with Pairing Code"**.
-6. Enter the Pairing Code from the notification sent by **aShellYou**.
-7. Submit the notification, and you will see a **Success** message.
-8. Go to **aShell You**, tap the **Wireless Debugging** card, select the connected device, and run your commands.
-
-<br/>
+3. Choose a method to pair.
+> For `QR` pairing, scan the `QR` code shown in *aShell You* using the [QR scanner](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOtherDevice/pair_using_qr_scanner.jpeg) available at [Pair device using QR code](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOtherDevice/pair_device_with_qr_code.jpeg) option.
+> For `Pairing using pairing code`, open the [Pairing code dialog](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/six_digit_pairing_code_dialog.jpeg) available at [Pair using pairing code]((https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pair_device_with_pairing_code.png) option.
 
 ## Troubleshooting
 
