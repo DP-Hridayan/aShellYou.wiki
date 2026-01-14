@@ -33,7 +33,8 @@
 > Notification access is mandatory to enter the pairing code to connect the device.
 2. Click on the `Developer Options` button shown in the [Instructions section](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOwnDevice/pair_own_device_app_ui.jpeg).
 3. Click on [Wireless Debugging](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/wireless_debugging_location.jpeg).
-4. Click on [Pair device using qr code](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pair_with_pairing_code.jpeg)
+4. Click on [Pair device using pairing code](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pair__device_with_pairing_code.jpeg)
+5. Enter the [6-digit pairing code](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/six_digit_pairing_code_dialog.jpeg) in the [notification](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOwnDevice/pair_own_device_notification.jpeg) sent by *ashell You*.
 
 ## Connect to Another Device
 
