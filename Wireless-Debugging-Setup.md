@@ -51,6 +51,7 @@
 1. Choose one `pairing mode`, either [Pair using qr](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOtherDevice/pair_using_qr_app_ui.jpeg) or [Pair using pairing code](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOtherDevice/pair_using_pairing_code_app_ui.jpeg).
 2. Wait for `target device` to initiate `pairing` process.
 > In `QR` mode, when target device scans the `qr code`, the device will be successfully connected without any other input from user.
+
 > In `Pair using pairing code` mode, when the target device opens the [pairing code dialog](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/six_digit_pairing_code_dialog.jpeg), the target device will be shown in app ui and you have to enter the pairing code in the [input field as such](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOtherDevice/pair_using_pairing_code_app_ui.jpeg).
 
 #### On the target device:
