@@ -57,7 +57,7 @@
 1. Turn on `Developer Options`.
 2. Click on the [Wireless debugging](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/wireless_debugging_location.jpeg) section.
 3. Choose a method to pair.
-> For `QR` pairing, scan the `QR` code shown in *aShell You* using the [QR scanner](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOtherDevice/pair_using_qr_scanner.jpeg) available at [Pair device using QR code](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOtherDevice/pair_device_with_qr_code.jpeg) option.
+> For `QR` pairing, scan the `QR` code shown in *aShell You* using the [QR scanner](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOtherDevice/pair_using_qr_scanner.jpeg) available at [Pair device using QR code](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOtherDevice/pair_device_using_qr_code.jpeg) option.
 > For `Pairing using pairing code`, open the [Pairing code dialog](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/six_digit_pairing_code_dialog.jpeg) available at [Pair using pairing code]((https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pair_device_with_pairing_code.png) option.
 
 ## Troubleshooting
