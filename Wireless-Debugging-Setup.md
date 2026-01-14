@@ -22,7 +22,7 @@
 </br>
 
 ## Choose the target device type
-1. Click on `Pair` button in *aShell You* homescreen to [popup target device type seelctor dialog](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairing_device_choice.jpeg)
+1. Click on `Pair` button in *aShell You* homescreen to [popup target device type selector dialog](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairing_device_choice.jpeg)
 2. After selecting the device type, proceed as follows:
 
 <br>
