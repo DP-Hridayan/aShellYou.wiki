@@ -14,6 +14,27 @@
 
 <br/>
 
+## Wireless Debugging Location
+1. Go to developer options and look for [Wireless debugging](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/wireless_debugging_location.jpeg)
+2. Tab on the Wireless debugging option to open the [pairing menu](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/wireless_debugging_pairing_menu.jpeg)
+
+<br>
+</br>
+
+## Choose the target device type
+1. Click on `Pair` button in *aShell You* homescreen to [popup target device type seelctor dialog](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairing_device_choice.jpeg)
+2. After selecting the device type, proceed as follows:
+
+<br>
+</br>
+
+## Own device as target
+1. Grant `Notification` access to *aShell You*.
+> Notification access is mandatory to enter the pairing code to connect the device.
+2. Click on the `Developer Options` button shown in the [Instructions section](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOwnDevice/pair_own_device_app_ui.jpeg)
+3. Go to `Wireless Debugging` [pairing menu](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/wireless_debugging_pairing_menu.jpeg)
+4. Click on 
+
 ## Connect to Another Device
 
 1. Connect both devices to the same Wi-Fi network.
