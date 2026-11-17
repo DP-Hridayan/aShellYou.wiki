@@ -97,9 +97,11 @@ Before connecting the hardware, prepare the Target device:
 
 ### Step 4: Execute Shell Commands
 
-Once authorized, aShellYou launches the interactive OTG terminal. The top application bar displays the active mode (`OTG`), the connected hardware model (e.g., `Pixel 8 Pro`), and a green **Connected** status badge.
+Once authorized, aShellYou displays the interactive terminal interface (`BaseShellScreen`). The top utility toolbar provides fast access to the side navigation drawer, saved command bookmarks, execution history, output clearing, and in-terminal search. The command input bar and interactive output card allow you to directly execute shell commands on the connected Target device without manual prefixing.
 
-You can now execute standard ADB commands without prefixing them with `adb shell`:
+The connected device model (e.g., `Pixel 8 Pro`) and OTG operating mode are maintained in the background and can be verified at any time inside the side navigation drawer header, accessible via the top-left menu icon.
+
+You can now execute standard ADB commands directly:
 
 ```bash
 # Verify connected device identity
