@@ -9,6 +9,11 @@
 * [Fastboot over OTG Guide](./Fastboot-OTG-Guide)
 * [USB Debugging Setup](./USB-Debugging-Setup)
 
+### Advanced Features
+* [Screen Mirroring Guide](./Screen-Mirroring-Guide)
+* [ADB Sideload Guide](./ADB-Sideload-Guide)
+* [Logcat Viewer Guide](./Logcat-Viewer-Guide)
+
 ### Environment Setup
 * [Shizuku Setup](./Shizuku-Setup)
 
