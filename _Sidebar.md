@@ -6,6 +6,7 @@
 * [TCP/IP Setup Guide](./TCP-IP-Setup-Guide)
 * [Wireless Debugging Setup](./Wireless-Debugging-Setup)
 * [OTG ADB Setup Guide](./OTG-ADB-Setup-Guide)
+* [Fastboot over OTG Guide](./Fastboot-OTG-Guide)
 * [USB Debugging Setup](./USB-Debugging-Setup)
 
 ### Environment Setup
