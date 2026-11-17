@@ -1,75 +1,175 @@
+# Wireless Debugging Setup and Pairing Guide
 
->[!IMPORTANT]
->
->- Your device must be running Android 11 or above
->- A Wi-Fi connection is required - *internet is not necessary*
+Wireless Debugging provides a secure, cable-free Android Debug Bridge (ADB) connection operating over a local Wi-Fi network. Built upon TLS-authenticated pairing introduced in Android 11 (API level 30), Wireless Debugging allows aShellYou to establish ADB shell sessions without requiring a physical USB connection or a tethered workstation.
 
->[!WARNING]
->
-> It is advisable to **turn off Wireless Debugging** when not in use
+aShellYou supports two primary operational targets:
+- **This Device (Self-Pairing)**: Authorizes and connects an ADB shell locally to the host Android device running aShellYou.
+- **Another Device**: Pairs with and remotely controls a secondary Android device or tablet connected to the same local area network.
 
->[!CAUTION]
->
-> **Basic knowledge of ADB commands** is required
+---
 
-<br/>
+## Technical Prerequisites
 
-## Wireless Debugging Location
+Before initiating wireless pairing, ensure the operating environment satisfies the following requirements:
 
-1. Go to developer options and look for [Wireless debugging](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/wireless_debugging_location.jpeg).
-2. Tab on the Wireless debugging option to open the [pairing menu](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/wireless_debugging_pairing_menu.jpeg).
+| Component | Minimum Specification | Recommended |
+| :--- | :--- | :--- |
+| **Android OS** | Android 11 (API level 30) | Android 12 or higher |
+| **Network** | Shared 2.4 GHz or 5 GHz Wi-Fi network | Stable Wi-Fi with Client Isolation / AP Isolation disabled |
+| **Developer Options** | Enabled in system settings | Enabled with **Wireless debugging** toggled on |
+| **Permissions** | Notification permission granted (Android 13+) | Required for background self-pairing notification entry |
 
-<br>
-</br>
+> [!NOTE]
+> Wireless Debugging requires both devices to reside on the same local subnet and communicate over multicast DNS (mDNS). Public Wi-Fi networks that enforce Client Isolation (such as hotel, airport, or enterprise networks) block direct peer-to-peer communication and prevent discovery.
 
-## Choose the target device type
+---
 
-1. Click on `Pair` button in *aShell You* homescreen to [popup target device type selector dialog](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairing_device_choice.jpeg).
-2. After selecting the device type, proceed as follows:
+## Step 1: Accessing Wireless Debugging in Android Settings
 
-<br>
-</br>
+To configure your device for wireless connections:
 
-## Own device as target
+1. Open device **Settings**.
+2. Navigate to **System** > **Developer options** (or **Additional settings** > **Developer options** depending on OEM).
+3. Scroll to the **Debugging** section and toggle **Wireless debugging** to **On**.
+4. Confirm the network authorization prompt by selecting **Allow**. Check **Always allow on this network** for seamless future reconnections.
 
-1. Grant `Notification` access to *aShell You*.
-> Notification access is mandatory to enter the pairing code to connect the device.
-2. Click on the `Developer Options` button shown in the [Instructions section](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOwnDevice/pair_own_device_app_ui.jpeg).
-3. Click on [Wireless Debugging](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/wireless_debugging_location.jpeg).
-4. Click on [Pair device using pairing code](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pair_device_with_pairing_code.png)
-5. Enter the [6-digit pairing code](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/six_digit_pairing_code_dialog.jpeg) in the [notification](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOwnDevice/pair_own_device_notification.jpeg) sent by *ashell You*.
-6. After successfull connection, you will see your [device with connected status](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOwnDevice/pair_own_device_connected_device.jpeg). Click on the `Go to terminal` button to navigate to the shell terminal screen.
+![Wireless Debugging in Developer Options](images/wireless_adb/system_wireless_debugging_location.jpeg)
 
-<br>
-</br>
+---
 
-## Another device as target
+## Step 2: Choosing Your Pairing Target
 
-1. Connect both devices to the same Wi-Fi network.
+In aShellYou:
+1. Open the main navigation menu and tap **Wireless ADB**.
+2. Tap the pairing initiation button. The **Which device to pair?** selection dialog displays two options:
+   - **Pair this device**: Select this to run ADB commands locally on the current hardware.
+   - **Pair another device**: Select this to manage an external phone, tablet, or Android TV.
 
-#### On the host device (device with aShell You):
-1. Choose one `pairing mode`, either [Pair using qr](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOtherDevice/pair_using_qr_app_ui.jpeg) or [Pair using pairing code](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOtherDevice/pair_using_pairing_code_app_ui.jpeg).
-2. Wait for `target device` to initiate `pairing` process.
-> In `QR` mode, when target device scans the `qr code`, the device will be successfully connected without any other input from user.
+![Target Selection Dialog](images/wireless_adb/wireless_pairing_target_dialog.png)
 
-> In `Pair using pairing code` mode, when the target device opens the [pairing code dialog](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/six_digit_pairing_code_dialog.jpeg), the target device will be shown in app ui and you have to enter the pairing code in the [input field as such](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOtherDevice/pair_using_pairing_code_app_ui.jpeg).
+---
 
-#### On the target device:
-1. Turn on `Developer Options`.
-2. Click on the [Wireless debugging](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/wireless_debugging_location.jpeg) section.
-3. Choose a method to pair.
-> For `QR` pairing, scan the `QR` code shown in *aShell You* using the [QR scanner](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOtherDevice/pair_using_qr_scanner.jpeg) available at [Pair device using QR code](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pairOtherDevice/pair_device_with_qr_code.png) option.
+## Workflow A: Pairing This Device (Self-Pairing)
 
-> For `Pairing using pairing code`, open the [Pairing code dialog](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/six_digit_pairing_code_dialog.jpeg) available at [Pair using pairing code](https://github.com/DP-Hridayan/aShellYou/blob/master/assets/wirelessDebugging/pair_device_with_pairing_code.png) option.
+Self-pairing allows aShellYou to establish an ADB loopback session on Android 11+ without root privileges or a computer.
 
-<br>
-</br>
+### Step-by-Step Procedure
 
-## Troubleshooting
+1. **Select Pair this device**: Tap the **Pair this device** button in the target selection dialog.
+2. **Review On-Screen Instructions**: The instruction screen outlines the 3-step process. Ensure notification permissions are granted so the input banner can display.
 
-If you face any issues while setting up wireless debugging, please check the following:
-- Ensure both devices are connected to the same Wi-Fi network.
-- If the Wi-Fi network has no internet connection, then turn off mobile data as well for better Wi-Fi connection.
-- Restart the devices if necessary and reattempt the pairing.
+   ![Self-Pairing Instructions Screen](images/wireless_adb/wireless_own_device_instructions.png)
 
-<br/>
+3. **Launch Developer Options**:
+   - Tap the **Developer options** button at the bottom of the instruction card.
+   - aShellYou immediately dispatches a system notification prompting for the pairing code.
+4. **Initiate System Pairing**:
+   - In Developer options, tap directly on the **Wireless debugging** text (not just the toggle) to enter the sub-menu.
+   - Select **Pair device with pairing code**.
+
+   ![Wireless Debugging Pairing Submenu](images/wireless_adb/system_wireless_debugging_pairing_menu.jpeg)
+
+5. **Examine the 6-Digit Code Dialog**:
+   - The operating system displays the **Pair with device** dialog containing a 6-digit **Wi-Fi pairing code** and the dynamic IP address and port (e.g., `192.168.1.105:37841`).
+
+   ![System 6-Digit Pairing Code Dialog](images/wireless_adb/system_six_digit_pairing_code_dialog.jpeg)
+
+6. **Enter Code in the Notification**:
+   - Pull down the Android notification shade.
+   - Locate the **Wireless debugging service** notification from aShellYou.
+   - Type the 6-digit code shown in the dialog and tap the send icon.
+
+   ![System Notification Pairing Input](images/wireless_adb/system_pair_own_device_notification.jpeg)
+
+7. **Establish Connection**:
+   - aShellYou exchanges TLS credentials, completes ADB authentication, and saves the device profile.
+   - Tap **Go to terminal** to begin executing shell commands.
+
+   ![Own Device Connected Card](images/wireless_adb/wireless_own_device_connected.png)
+
+> [!TIP]
+> Once paired, you can enable permanent offline ADB port `5555` via the [TCP/IP Setup Guide](./TCP-IP-Setup-Guide) to eliminate future re-pairing after Wi-Fi reconnects.
+
+---
+
+## Workflow B: Pairing Another Device
+
+To control an external target device (phone, tablet, TV, or emulator), aShellYou provides two pairing methods:
+
+| Method | Best For | Prerequisites |
+| :--- | :--- | :--- |
+| **QR Code Pairing** | Fastest workflow between phones with working cameras | Target device running Android 11+ with a functioning rear camera |
+| **6-Digit Pairing Code** | Devices without rear cameras (Android TV, emulators, tablets) | Target device supporting mDNS service discovery on the local network |
+
+Select **Pair another device** from the target selection dialog to access these methods.
+
+---
+
+### Method 1: QR Code Pairing
+
+1. In aShellYou on the host device, select the **Pair using QR** tab.
+2. aShellYou generates and renders a unique cryptographic QR code on the screen.
+
+   ![QR Pair Screen](images/wireless_adb/wireless_other_device_qr.png)
+
+3. On the **target device**:
+   - Navigate to **Settings** > **Developer options** > **Wireless debugging**.
+   - Tap **Pair device with QR code**.
+   - The camera scanner viewfinder opens.
+
+   ![System QR Scanner Viewfinder](images/wireless_adb/system_pair_using_qr_scanner.jpeg)
+
+4. Point the target device's camera at the QR code displayed on the host device.
+5. The devices automatically negotiate TLS keys over mDNS and pair.
+6. Upon successful authentication, the **Success** dialog displays the target device name and port. Tap **Go to terminal** to start your session.
+
+   ![Connection Success Dialog](images/wireless_adb/wireless_connection_success_dialog.png)
+
+---
+
+### Method 2: 6-Digit Pairing Code (mDNS Discovery)
+
+If either device lacks a camera or prefers manual code validation:
+
+1. On the **target device**:
+   - Navigate to **Settings** > **Developer options** > **Wireless debugging**.
+   - Tap **Pair device with pairing code**.
+   - Note the 6-digit code and the pairing port displayed.
+2. In aShellYou on the host device:
+   - Navigate to the **Pair using code** tab.
+   - aShellYou scans the local network via mDNS and discovers active pairing broadcasts.
+   - Tap the discovered device card corresponding to your target.
+   - Enter the 6-digit code displayed on the target screen and tap **Pair**.
+
+   ![Discovered Device Card with Active Input](images/wireless_adb/wireless_other_device_code_active.png)
+
+3. Once verified, aShellYou connects to the target's primary ADB service and prompts you to open the terminal.
+
+---
+
+## Managing Saved Devices and Dynamic Ports
+
+Android assigns randomized dynamic ports to the Wireless Debugging daemon each time Wi-Fi disconnects or reboots. aShellYou automatically handles dynamic port discovery and profile management.
+
+![Saved Devices Tab](images/wireless_adb/wireless_saved_devices_tab.png)
+
+### Auto-Reconnection
+- When opening aShellYou on an already-paired Wi-Fi network, the app listens for mDNS advertisement beacons from your saved devices and updates their connection ports automatically.
+- Tap **Reconnect** on any saved device card to re-establish the ADB session without repeating the pairing handshake.
+
+### Device Management Actions
+- **Go to terminal**: Active when the device shows the green **Connected** status badge. Opens the interactive ADB terminal.
+- **Disconnect**: Gracefully terminates the active TCP/TLS connection while preserving paired authentication keys.
+- **Forget Device**: Long-press any saved device card and confirm the dialog to delete saved TLS certificates and device metadata.
+
+---
+
+## Troubleshooting and Technical Solutions
+
+| Issue | Root Cause | Resolution |
+| :--- | :--- | :--- |
+| **Notification does not appear during self-pairing** | Notification permissions blocked or OEM aggressive battery killing | 1. Go to **Settings** > **Apps** > **aShellYou** > **Notifications** and enable all notifications.<br/>2. On MIUI/HyperOS, ensure Notification Style is set to **Android** instead of **MIUI** under system notification settings. |
+| **Device not found during code discovery** | AP Isolation active on router or mDNS blocked | 1. Ensure both devices are on the exact same Wi-Fi SSID and frequency band (e.g., both on 5 GHz).<br/>2. Check router configuration to verify **Client Isolation / AP Isolation** is disabled.<br/>3. Toggle **Wireless debugging** off and back on in Developer options. |
+| **"Connection Refused" after reboot** | Target device assigned a new dynamic port | In Android Developer options, verify that **Wireless debugging** is toggled **On**. Tap **Reconnect** in aShellYou so mDNS can resolve the updated port. |
+| **Pairing fails with timeout** | 6-digit code expired | The pairing code dialog expires after approximately 2 minutes. Tap **Cancel** on the target device, generate a fresh code, and enter it immediately in aShellYou. |
+| **Connection drops when screen turns off** | OS Wi-Fi power saver suspending background sockets | Set aShellYou battery usage to **Unrestricted** in Android system settings. |
