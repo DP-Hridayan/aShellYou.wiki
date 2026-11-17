@@ -193,7 +193,7 @@ If either device lacks a camera or prefers manual code validation:
 
 | Target Device: Pairing Dialog | Host Device: Discovered Service |
 | :---: | :---: |
-| <img src="images/wireless_adb/system_wireless_debugging_other_device_menu.jpeg" width="280" alt="Target Pairing Code Dialog" /> | <img src="images/wireless_adb/wireless_other_device_code_active.png" width="280" alt="Discovered Device Card" /> |
+| <img src="images/wireless_adb/system_six_digit_pairing_code_dialog.jpeg" width="280" alt="Target Pairing Code Dialog" /> | <img src="images/wireless_adb/wireless_other_device_code_active.png" width="280" alt="Discovered Device Card" /> |
 | *Target reveals pairing code and IP/port* | *Host discovers target via mDNS; enter code to pair* |
 
 </div>
