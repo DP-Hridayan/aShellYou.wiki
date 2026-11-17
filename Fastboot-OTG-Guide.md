@@ -73,10 +73,10 @@ Use one of the following methods to place the Target device into Fastboot mode:
 
 <div align="center">
 
-| Device Detection Dialog | Target Reboot Destinations |
+| Fastboot Device Scanner | Target Detected and Ready |
 | :---: | :---: |
-| <img src="images/fastboot/fastboot_device_waiting_dialog.png" width="280" alt="Fastboot Device Waiting Dialog" /> | <img src="images/fastboot/fastboot_reboot_options_dialog.png" width="280" alt="Fastboot Reboot Options Dialog" /> |
-| *Hardware scanner with one-tap ADB boot transition* | *Reboot destinations modal (System, Recovery, Bootloader, fastbootd)* |
+| <img src="images/fastboot/fastboot_device_waiting_dialog.png" width="280" alt="Fastboot Device Waiting Dialog" /> | <img src="images/fastboot/fastboot_device_connected_dialog.png" width="280" alt="Fastboot Device Connected Dialog" /> |
+| *Hardware polling with one-tap ADB boot transition* | *Fastboot endpoint identified with one-tap session start* |
 
 </div>
 
@@ -91,19 +91,20 @@ Once the connection is established, aShellYou displays the Fastboot dashboard, a
 <div align="center">
   <img src="images/fastboot/fastboot_dashboard_connected.png" width="300" alt="Fastboot Dashboard Connected" />
   <br/>
-  <em>Fastboot hardware dashboard showing device identity, slot state, and tools</em>
+  <em>Fastboot hardware dashboard showing expanded telemetry, dual-slot state, and quick recovery tools</em>
 </div>
 
 <br/>
 
 ### 1. Connected Device Telemetry Card
 Queries and displays critical low-level hardware identifiers:
-- **Product & Codename:** Board identifier (e.g., `husky`).
-- **Serial Number:** Unique hardware serial number reported by the bootloader.
-- **Bootloader Version:** Firmware version currently governing hardware boot.
-- **Baseband Version:** Modem radio firmware build.
-- **Security Patch Level:** Android security patch embedded in bootloader trust tables.
-- **Battery Level:** Current battery capacity reported by the fuel-gauge IC.
+- **Product & Codename:** Board identifier reported by bootloader (e.g., `husky`).
+- **Battery Level:** Current battery capacity reported by the hardware fuel-gauge IC (e.g., `84%`).
+- **Serial Number:** Unique hardware serial number reported by the bootloader (`24011FDEE00000`).
+- **Variant:** Hardware variant and SKU configuration (`husky-row-user`).
+- **Bootloader Version:** Firmware build governing the boot partition table (`husky-14.0-10921345`).
+- **Baseband Version:** Radio modem firmware build (`g5300g-231215-240105-B-11295245`).
+- **Security Patch Level:** Platform patch level verified in boot integrity registers (`2024-05-05`).
 
 <br/>
 
@@ -127,10 +128,10 @@ The Quick Tools grid on the dashboard exposes four essential recovery workflows:
 
 <div align="center">
 
-| Interactive Fastboot Console | Visual Partition Flasher |
+| Visual Partition Flasher | Target Reboot Routing |
 | :---: | :---: |
-| <img src="images/fastboot/fastboot_console_tab.png" width="280" alt="Fastboot Console Tab" /> | <img src="images/fastboot/fastboot_flash_partition_dialog.png" width="280" alt="Fastboot Flash Partition Dialog" /> |
-| *Monospace terminal executing fastboot commands* | *Visual firmware flasher with Slide-to-Confirm safety guard* |
+| <img src="images/fastboot/fastboot_flash_partition_dialog.png" width="280" alt="Fastboot Flash Partition Bottom Sheet" /> | <img src="images/fastboot/fastboot_reboot_options_dialog.png" width="280" alt="Fastboot Reboot Options Dialog" /> |
+| *Visual firmware flasher with Slide-to-Confirm safety guard* | *Modal reboot routing to System, Recovery, Bootloader, or fastbootd* |
 
 </div>
 
@@ -177,6 +178,16 @@ Provides controlled reboots to specific device execution environments:
 ## Interactive Fastboot Console
 
 Switching to the **Console** tab provides a real-time, monospace terminal interface for executing custom Fastboot commands.
+
+<br/>
+
+<div align="center">
+  <img src="images/fastboot/fastboot_console_tab.png" width="300" alt="Fastboot Console Tab" />
+  <br/>
+  <em>Monospace terminal executing fastboot getvar queries and direct commands</em>
+</div>
+
+<br/>
 
 Common commands include:
 
