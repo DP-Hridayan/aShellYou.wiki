@@ -13,6 +13,8 @@
 * [Screen Mirroring Guide](./Screen-Mirroring-Guide)
 * [ADB Sideload Guide](./ADB-Sideload-Guide)
 * [Logcat Viewer Guide](./Logcat-Viewer-Guide)
+* [File Browser Guide](./File-Browser-Guide)
+* [Port Forwarding Guide](./Port-Forwarding-Guide)
 
 ### Environment Setup
 * [Shizuku Setup](./Shizuku-Setup)
