@@ -84,94 +84,21 @@ Root Mode executes commands by spawning an interactive or non-interactive `su` b
 
 ---
 
-## Local TCP/IP Mode Deep Dive
+### 4. TCP/IP Mode
 
 Local TCP/IP Mode establishes an internal loopback network connection (`127.0.0.1:5555`) to the device's local Android Debug Bridge daemon (`adbd`).
 
-### How It Works
+* **Privilege Level**: Android Debug Bridge system permissions (`shell`, UID 2000).
+* **Key Advantages**:
+  - Full system shell access without requiring a third-party background service like Shizuku.
+  - **Works completely offline**: Once port 5555 is opened, neither an active Wi-Fi network nor a physical USB connection is required.
+* **Requirements**:
+  - Android 11+ (for on-device activation via Wireless Debugging) or any Android version via a one-time PC command.
+  - Developer Options and USB Debugging enabled.
+* **Persistence**: The TCP port closes automatically whenever the device restarts.
 
-1. The Android OS runs a background daemon (`adbd`). By default, `adbd` only listens to USB or Unix domain sockets.
-2. When configured to listen over TCP/IP, `adbd` binds to a local network port (standard port: `5555`).
-3. aShellYou connects to `127.0.0.1:5555` directly on the device.
-4. Once port 5555 is open, **neither Wi-Fi nor a USB connection is required** to execute commands. Local TCP/IP functions completely offline until the device reboots.
-
-### Prerequisites
-
-Before using Local TCP/IP, the following system settings must be enabled:
-* **Developer Options**: `Settings > System > Developer options` must be toggled on.
-* **USB Debugging**: `Settings > System > Developer options > USB debugging` must be enabled.
-
-If either setting is disabled, aShellYou displays a prompt with a direct shortcut to open Android Developer Settings.
-
----
-
-## Methods to Enable TCP/IP Mode
-
-Because opening `adbd` on port 5555 requires an initial privileged handshake, you can enable it using any of the four methods below.
-
-### Method 1: Automatic In-App Activation via Wireless Debugging (Android 11+)
-
-This is the recommended method for unrooted devices running Android 11 or newer, as it requires no computer or physical cables.
-
-1. Open **aShellYou**, expand the side drawer, and select **TCP/IP** mode.
-2. If port 5555 is not currently listening, aShellYou automatically intercepts the request and displays the **TCP Mode Not Available** dialog.
-3. Tap **Use wireless debugging** in the dialog.
-4. aShellYou directs you to the on-device pairing interface.
-5. In your device's **Wireless debugging** settings, tap **Pair device with pairing code**.
-6. Enter the 6-digit pairing code shown on your screen into the aShellYou notification.
-7. Once paired, aShellYou automatically issues the command to open TCP port 5555.
-8. A **Success** confirmation dialog appears, confirming that port 5555 is active.
-9. Tap **Go to terminal**. You can now use Local ADB in TCP/IP mode without Wi-Fi or USB until the next reboot.
-
-| TCP Mode Not Available Dialog | In-App Success Confirmation |
-| :---: | :---: |
-| ![TCP Mode Not Available](images/local_adb/tcpip_unavailable_dialog.png) | ![TCP/IP Mode Enabled](images/local_adb/tcpip_enabled_dialog.png) |
-
----
-
-### Method 2: One-Time Computer Setup via USB ADB
-
-If your device is running Android 10 or older, or if you prefer using a computer:
-
-1. Connect your Android device to a computer using a USB cable.
-2. Ensure USB Debugging is authorized on the device.
-3. On your computer terminal or command prompt, execute:
-   ```bash
-   adb tcpip 5555
-   ```
-4. Verify the terminal outputs:
-   ```text
-   restarting in TCP mode port: 5555
-   ```
-5. Disconnect the USB cable from your computer.
-6. Open **aShellYou**, select **Local ADB > TCP/IP**, and begin executing commands.
-
----
-
-### Method 3: Direct On-Device Activation via Root
-
-If your device is rooted, you can open TCP port 5555 directly on the device without a computer or Wireless Debugging:
-
-1. In aShellYou, select **Local ADB** and switch the mode to **Root**.
-2. Run the following command:
-   ```bash
-   setprop service.adb.tcp.port 5555 && stop adbd && start adbd
-   ```
-3. Once the daemon restarts, switch the Local ADB mode to **TCP/IP**.
-4. Commands now execute through the TCP loopback interface.
-
----
-
-### Method 4: Direct Activation via Shizuku
-
-If Shizuku is already running on your device:
-
-1. In aShellYou, select **Local ADB** and switch the mode to **Shizuku**.
-2. Run the command:
-   ```bash
-   adb tcpip 5555
-   ```
-3. Once executed, switch the Local ADB mode to **TCP/IP**.
+> [!TIP]
+> For complete step-by-step instructions covering all methods to open and configure port 5555, refer to the dedicated [TCP/IP Setup Guide](./TCP-IP-Setup-Guide).
 
 ---
 
@@ -180,7 +107,7 @@ If Shizuku is already running on your device:
 | Issue / Error | Probable Cause | Corrective Action |
 | :--- | :--- | :--- |
 | `Permission denied` (Exit code 13) | Current command requires `shell` or `root` UID, but **Basic shell** is active. | Switch mode to **Shizuku**, **TCP/IP**, or **Root**. |
-| `TCP Mode Not Available` dialog appears | System property `service.adb.tcp.port` is unset (port 5555 closed). | Tap **Use wireless debugging** in the dialog to automate activation, or run `adb tcpip 5555` via PC. |
-| `Connection refused (111)` on `127.0.0.1:5555` | The `adbd` service terminated or reverted to USB mode following a device reboot. | Re-enable port 5555 using Method 1 (Wireless Debugging) or Method 2 (PC). |
+| `TCP Mode Not Available` dialog appears | System property `service.adb.tcp.port` is unset (port 5555 closed). | Follow the [TCP/IP Setup Guide](./TCP-IP-Setup-Guide) to open port 5555 via Wireless Debugging or PC. |
+| `Connection refused (111)` on `127.0.0.1:5555` | The `adbd` service terminated or reverted to USB mode following a device reboot. | Re-enable port 5555 following the [TCP/IP Setup Guide](./TCP-IP-Setup-Guide). |
 | `Shizuku service is not running` | The Shizuku background process terminated or was cleared by battery management. | Open the Shizuku app, restart the service, and return to aShellYou. |
 | `USB Debugging Off` prompt | Android Developer Settings has USB Debugging toggled off. | Tap the action button on the dialog to open Android Developer Options and toggle **USB debugging** on. |

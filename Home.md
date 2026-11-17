@@ -14,6 +14,9 @@
 - [**Local ADB Setup Guide**](./Local-ADB-Guide)  
   Execute commands directly on your host device using Basic Shell, Shizuku, Root, or Local TCP/IP.
 
+- [**TCP/IP Setup Guide**](./TCP-IP-Setup-Guide)  
+  Step-by-step setup to enable on-device offline ADB over port 5555.
+
 - [**OTG ADB Setup Guide**](./OTG-ADB-Setup-Guide)  
   Use this if you're connecting via USB OTG and a secondary device.
 

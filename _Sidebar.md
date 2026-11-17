@@ -3,6 +3,7 @@
 
 ### Connection Modes
 * [Local ADB Guide](./Local-ADB-Guide)
+* [TCP/IP Setup Guide](./TCP-IP-Setup-Guide)
 * [Wireless Debugging Setup](./Wireless-Debugging-Setup)
 * [OTG ADB Setup Guide](./OTG-ADB-Setup-Guide)
 * [USB Debugging Setup](./USB-Debugging-Setup)
