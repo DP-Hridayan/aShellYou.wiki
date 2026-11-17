@@ -11,6 +11,9 @@
 
 > Navigate to the appropriate section based on how you plan to connect your device:
 
+- [**Local ADB Setup Guide**](./Local-ADB-Guide)  
+  Execute commands directly on your host device using Basic Shell, Shizuku, Root, or Local TCP/IP.
+
 - [**OTG ADB Setup Guide**](./OTG-ADB-Setup-Guide)  
   Use this if you're connecting via USB OTG and a secondary device.
 
