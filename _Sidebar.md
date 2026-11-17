@@ -15,6 +15,9 @@
 * [Logcat Viewer Guide](./Logcat-Viewer-Guide)
 * [File Browser Guide](./File-Browser-Guide)
 * [Port Forwarding Guide](./Port-Forwarding-Guide)
+* [Command Examples Guide](./Command-Examples-Guide)
+* [Quick Settings Tiles Guide](./Quick-Settings-Tiles-Guide)
+* [AI Shell Assistant Guide](./AI-Shell-Assistant-Guide)
 
 ### Environment Setup
 * [Shizuku Setup](./Shizuku-Setup)
