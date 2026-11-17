@@ -99,7 +99,6 @@ Once the connection is established, aShellYou displays the Fastboot dashboard, a
 ### 1. Connected Device Telemetry Card
 Queries and displays critical low-level hardware identifiers:
 - **Product & Codename:** Board identifier reported by bootloader (e.g., `husky`).
-- **Battery Level:** Current battery capacity reported by the hardware fuel-gauge IC (e.g., `84%`).
 - **Serial Number:** Unique hardware serial number reported by the bootloader (`24011FDEE00000`).
 - **Variant:** Hardware variant and SKU configuration (`husky-row-user`).
 - **Bootloader Version:** Firmware build governing the boot partition table (`husky-14.0-10921345`).
