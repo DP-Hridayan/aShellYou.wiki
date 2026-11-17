@@ -1,105 +1,133 @@
-# USB OTG ADB Setup and Usage Guide
+>[!NOTE]
+>
+>USB OTG Mode establishes a hardware-level Android Debug Bridge connection between two mobile devices, allowing the Host device to execute commands and debug the Target device without a computer.
 
-USB On-The-Go (OTG) ADB enables direct, physical device-to-device debugging between two Android devices. Using a physical USB connection, the Android device running aShellYou acts as a hardware USB Host, communicating directly with the target Android device operating in USB accessory (peripheral) mode.
+<br/>
 
-OTG ADB delivers maximum transfer bandwidth, zero latency, and complete independence from local Wi-Fi networks or external computer workstations.
+# USB OTG ADB Setup and Operations Guide
 
----
+USB On-The-Go (OTG) Mode enables a direct hardware-level Android Debug Bridge connection between two mobile devices using a physical cable. This architecture designates one device as the **Host** (running aShellYou) and the secondary device as the **Target** (executing instructions in debug mode).
 
-## Architecture and Device Roles
+With OTG ADB, you can control, debug, modify, and service any Android device in the field without requiring a laptop, workstation, or wireless network infrastructure.
 
-In an OTG ADB session, the two connected devices perform distinct roles:
+<br/>
 
-| Role | Designation | Operating Requirements | Responsibilities |
-| :--- | :--- | :--- | :--- |
-| **Host Device** | Controller | Runs aShellYou; supports USB Host mode (`android.hardware.usb.host`) | Enumerates the USB bus, manages cryptographic key generation, and sends ADB protocol packets. |
-| **Target Device** | Controlled Endpoint | Android device with **USB Debugging** enabled | Runs the system `adbd` daemon and executes received shell commands. |
+## Hardware Requirements and Cable Roles
 
-> [!NOTE]
-> Unlike Wireless Debugging, OTG ADB does not require pairing codes or shared Wi-Fi networks. It relies on standard Android USB Host permissions on the Host device and RSA key fingerprint authorization on the Target device.
+USB OTG relies on distinct electrical roles defined by the USB-C Configuration Channel (CC) pins or the ID pin on legacy micro-USB connectors:
 
----
+1. **Host Device (Master / Controller):**
+   - The phone or tablet running **aShellYou**.
+   - Must support **USB Host Mode** (standard on almost all modern Android devices).
+   - Supplies bus power and controls communication.
 
-## Hardware Requirements and Cable Topologies
+2. **Target Device (Client / Peripheral):**
+   - The device receiving ADB commands.
+   - Must have **USB Debugging** enabled in Developer options.
 
-Proper hardware cabling is essential for USB OTG negotiation. The Host device must be explicitly signaled to enter USB Host mode.
+3. **Cabling Configuration:**
+   - **Type-C to Type-C Cable:** Recommended for modern devices. If automatic role resolution fails, reverse the cable ends or manually adjust USB control in the Android notification shade.
+   - **USB-A to Type-C with OTG Adapter:** If using an OTG adapter (dongle), the adapter **must be plugged directly into the Host device**, never the Target.
 
-### Connection Topologies
+<br/>
 
-1. **Type-C to Type-C Cable**:
-   - Modern Android devices negotiate Host and Peripheral roles automatically via USB Power Delivery (USB-PD) CC (Configuration Channel) pins.
-   - If the Target device begins charging the Host or fails to enumerate, reverse the cable ends or adjust the **USB controlled by** setting in Android system notification settings.
+## Target Device Prerequisites
 
-2. **USB-A OTG Adapter with Standard USB-A to Type-C / Micro-USB Cable**:
-   - The OTG adapter (with the 5-pin ID pin grounded) **must be plugged directly into the Host device** (running aShellYou).
-   - The standard cable connector must be plugged into the Target device. Plugging the OTG adapter into the Target device will prevent the Host from enumerating the peripheral.
+Before connecting the cable, configure the **Target device**:
 
-```
-[ Host Device (aShellYou) ] <--- [ OTG Adapter ] <====== [ Standard Cable ] ===> [ Target Device (Peripheral) ]
-```
+1. **Enable Developer Options:**
+   - Go to **`Settings > About phone`**.
+   - Tap **`Build number`** 7 times until Developer options is unlocked.
 
----
+2. **Enable USB Debugging:**
+   - Go to **`Settings > System > Developer options`** (or **`Settings > Additional settings > Developer options`**).
+   - Toggle on **`USB debugging`**.
 
-## Target Device Preparation
+3. **Set Default USB Configuration:**
+   - Set **Default USB configuration** to **`No data transfer`** (or **`Charging only`**). This ensures that the device exposes the ADB interface immediately upon connection.
 
-Before connecting the hardware, prepare the Target device:
+<br/>
 
-1. Open **Settings** on the target device.
-2. Navigate to **System** > **Developer options** (or **Additional settings** > **Developer options**).
-3. Scroll to the **Debugging** section and enable **USB debugging**.
-4. Set **Default USB configuration** to **No data transfer** (or **Charging only**). This ensures that the device exposes the ADB interface immediately upon cable connection.
+>[!IMPORTANT]
+>
+>On devices running Xiaomi HyperOS or MIUI, you must also toggle **USB debugging (Security settings)** to allow permission grants, app installations, and simulated touch input. This requires an active SIM card and Xiaomi account authorization.
 
-> [!IMPORTANT]
-> On devices running Xiaomi HyperOS or MIUI, you must also toggle **USB debugging (Security settings)** to allow permission grants, app installations, and simulated touch input. This requires an active SIM card and Xiaomi account authorization.
-
----
+<br/>
 
 ## Step-by-Step Connection Workflow
 
-### Step 1: Connect Devices and Grant Host USB Permission
+### Step 1: Connect Devices and Grant Permissions
 
-1. Plug the OTG cable between the Host device and the Target device.
-2. On the **Host device**, Android detects the incoming USB peripheral and displays the system USB permission prompt:
-   - Check the box **Always open aShellYou when this USB device is connected**.
-   - Tap **OK**.
+1. **Connect Cable:**
+   - Plug the OTG cable between the Host device and the Target device.
 
-![Host USB Permission Prompt](images/otg_adb/system_host_usb_permission_dialog.png)
+2. **Grant Host USB Permission:**
+   - On the **Host device**, Android detects the incoming USB peripheral and displays the system USB permission prompt.
+   - Check the box **Always open aShellYou when this USB device is connected** and tap **OK**.
 
----
+3. **Authorize RSA Key on Target:**
+   - Unlock the **Target device** screen.
+   - The operating system displays the **Allow USB debugging?** dialog with aShellYou's RSA fingerprint.
+   - Check **Always allow from this computer** and tap **Allow**.
+
+<br/>
+
+<div align="center">
+
+| Host Device: USB Access Permission | Target Device: RSA Key Authorization |
+| :---: | :---: |
+| <img src="images/otg_adb/system_host_usb_permission_dialog.png" width="280" alt="Host USB Permission Dialog" /> | <img src="images/otg_adb/system_target_rsa_authorization_dialog.png" width="280" alt="Target RSA Key Authorization" /> |
+| *Allow aShellYou to access USB OTG peripheral* | *Authorize Host cryptographic RSA key on Target* |
+
+</div>
+
+<br/>
+
+>[!WARNING]
+>
+>If you tap "Cancel" or fail to accept the prompt within the timeout window, the Host device will report an `unauthorized` state, and command execution will be blocked until the cable is re-inserted.
+
+<br/>
 
 ### Step 2: In-App Detection and State Handshake
 
-1. Open **aShellYou** on the Host device and select **OTG** from the navigation drawer.
-2. If the connection is being initialized, aShellYou displays the **Waiting for device** status dialog while scanning the USB bus:
+1. **Open OTG Mode:**
+   - Open **aShellYou** on the Host device and select **OTG** from the navigation drawer.
 
-![Waiting for Device Dialog](images/otg_adb/otg_waiting_for_device_dialog.png)
+2. **Wait for Device Discovery:**
+   - While scanning the USB bus, aShellYou displays the **Waiting for device** status dialog.
 
-3. Once the USB interface is claimed, the dialog updates to **Device connected**, displaying the detected target hardware model.
-4. Tap **Start** to open the communication channel.
+3. **Open Connection Channel:**
+   - Once claimed, the dialog updates to **Device connected**, showing the target hardware model. Tap **Start** to open the terminal.
 
-![Device Connected Dialog](images/otg_adb/otg_device_connected_dialog.png)
+<br/>
 
----
+<div align="center">
 
-### Step 3: Authorize RSA Key Fingerprint on Target Device
+| Scanning for Device | Device Connected |
+| :---: | :---: |
+| <img src="images/otg_adb/otg_waiting_for_device_dialog.png" width="280" alt="Waiting for Device Dialog" /> | <img src="images/otg_adb/otg_device_connected_dialog.png" width="280" alt="Device Connected Dialog" /> |
+| *aShellYou searches for attached USB OTG peripheral* | *Target claimed; tap Start to open communication* |
 
-1. Unlock the **Target device** screen.
-2. The operating system displays the **Allow USB debugging?** authorization dialog containing aShellYou's cryptographic RSA fingerprint.
-3. Check **Always allow from this computer**.
-4. Tap **Allow**.
+</div>
 
-![Target RSA Fingerprint Authorization](images/otg_adb/system_target_rsa_authorization_dialog.png)
+<br/>
 
-> [!WARNING]
-> If you tap "Cancel" or fail to accept the prompt within the timeout window, the Host device will report an `unauthorized` state, and command execution will be blocked until the cable is re-inserted.
-
----
-
-### Step 4: Execute Shell Commands
+### Step 3: Execute Shell Commands
 
 Once authorized, aShellYou displays the interactive terminal interface (`BaseShellScreen`). The top utility toolbar provides fast access to the side navigation drawer, saved command bookmarks, execution history, output clearing, and in-terminal search. The command input bar and interactive output card allow you to directly execute shell commands on the connected Target device without manual prefixing.
 
 The connected device model (e.g., `Pixel 8 Pro`) and OTG operating mode are maintained in the background and can be verified at any time inside the side navigation drawer header, accessible via the top-left menu icon.
+
+<br/>
+
+<div align="center">
+  <img src="images/otg_adb/otg_terminal_screen.png" width="300" alt="OTG Terminal Execution Screen" />
+  <br/>
+  <em>Interactive OTG Terminal interface in aShellYou</em>
+</div>
+
+<br/>
 
 You can now execute standard ADB commands directly:
 
@@ -114,32 +142,42 @@ pm list packages -3
 dumpsys battery
 ```
 
-![OTG Terminal Execution Screen](images/otg_adb/otg_terminal_screen.png)
-
----
+<br/>
 
 ## Extended Features in OTG Mode
 
 When connected via USB OTG, open the side navigation drawer to access specialized device management tools:
 
-![OTG Mode Drawer Actions](images/otg_adb/otg_drawer_actions.png)
+<br/>
+
+<div align="center">
+  <img src="images/otg_adb/otg_drawer_actions.png" width="300" alt="OTG Drawer Actions" />
+  <br/>
+  <em>OTG mode side drawer with Screen Mirroring, Files, and Port Forwarding</em>
+</div>
+
+<br/>
 
 ### 1. Remote File Browser (`FILES`)
 Directly browse, push, pull, and modify the remote filesystem of the connected Target device without manual `adb push` or `adb pull` syntax:
 - Access `/sdcard/`, `/storage/emulated/0/`, and root directories (if Target is rooted).
 - Download crash logs, database files, and camera media directly to the Host storage.
 
+<br/>
+
 ### 2. Low-Latency Screen Mirroring (`SCREEN`)
 Stream and interact with the Target device screen in real time over USB:
 - High-speed display pipeline powered by bundled scrcpy protocols.
 - Send touch, keyboard, and physical button inputs (Home, Back, Power) directly from the Host screen.
+
+<br/>
 
 ### 3. Port Forwarding and Reverse Tunnels (`PORTS`)
 Map TCP sockets between the Host and Target devices:
 - Forward local ports to access remote web servers, debuggers, or APIs running on the Target device (`adb forward tcp:PORT tcp:PORT`).
 - Create reverse tunnels to expose Host services to the Target device (`adb reverse tcp:PORT tcp:PORT`).
 
----
+<br/>
 
 ## Hardware and Protocol Troubleshooting
 
@@ -150,3 +188,13 @@ Map TCP sockets between the Host and Target devices:
 | **Frequent disconnects during file transfer or streaming** | Insufficient power delivery or loose physical connection | 1. Use a high-quality shielded USB 3.0 / 3.1 cable.<br/>2. Avoid passive unpowered USB hubs that cause voltage drop on the Host port.<br/>3. Disable battery optimization for aShellYou to prevent background socket suspension. |
 | **Permission denied when executing `pm grant` on Xiaomi Target** | MIUI / HyperOS security restriction | On the Target device, open **Developer options** and enable **USB debugging (Security settings)**. Verify that a valid SIM card is recognized during activation. |
 | **"Waiting for device" dialog spins indefinitely** | Target USB mode set to MIDI, PTP, or MTP | Change the USB configuration on the Target device to **No data transfer / Charging only** or toggle **USB debugging** off and back on. |
+
+<br/>
+
+## Related Documentation
+
+* [Local ADB Setup Guide](./Local-ADB-Guide)
+* [TCP/IP Setup Guide](./TCP-IP-Setup-Guide)
+* [Wireless Debugging Setup Guide](./Wireless-Debugging-Setup)
+* [Shizuku Setup Guide](./Shizuku-Setup)
+* [Frequently Asked Questions](./FAQs)
